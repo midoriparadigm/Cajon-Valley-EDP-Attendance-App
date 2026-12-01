@@ -94,7 +94,7 @@ export const formatSignedAt = (iso: string): string =>
 
 export const reasonLabel = (code: number): string => `${code}. ${RELEASE_REASONS[code] ?? 'Unknown reason'}`;
 
-/** "VT" from "Veronica Thomas (EDP)". */
+/** "JD" from "Jane Doe (EDP)". */
 export const initialsOf = (name: string): string =>
     name.replace(/\s*\([^)]*\)\s*$/, '').split(/\s+/).filter(Boolean).map(p => p[0]!.toUpperCase()).join('');
 

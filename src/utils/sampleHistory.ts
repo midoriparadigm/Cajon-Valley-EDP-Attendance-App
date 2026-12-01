@@ -14,8 +14,8 @@ import type { Student, ProgramType } from '../types';
 import type { AuditEvent, AuditEventType } from '../services/auditLog';
 import { BEHAVIOR_CHECKLISTS } from '../constants';
 
-const LEAD = 'Veronica Thomas (EDP)';
-const COACH = 'Coach Mike (549 Sports)';
+const LEAD = 'Jane Doe (EDP)';
+const COACH = 'Coach John Doe (549 Sports)';
 const SIGN_OFF = 'Thank you for your partnership,\nEDP Team — Cajon Valley School District';
 
 const BEHAVIORS = BEHAVIOR_CHECKLISTS.green.filter(b => ['Hands-on', 'Defiance of staff directions', 'Inappropriate language', 'Classroom or campus disruption'].includes(b));

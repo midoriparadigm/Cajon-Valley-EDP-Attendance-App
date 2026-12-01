@@ -35,7 +35,7 @@ const shortDate = (iso: string) => dayOf(iso).toLocaleDateString('en-US', { mont
 const zoneName = (iso: string) => new Intl.DateTimeFormat('en-US', { timeZoneName: 'long' }).formatToParts(dayOf(iso)).find(p => p.type === 'timeZoneName')?.value;
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const cssString = (s: string) => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-/** "Veronica Thomas (EDP)" → "Veronica Thomas", for the long tables; the full name is in the details box. */
+/** "Jane Doe (EDP)" → "Jane Doe", for the long tables; the full name is in the details box. */
 const shortStaff = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, '');
 const programsOf = (s?: Student) => (s && s.programs.length > 0 ? s.programs.map(p => PROGRAM_NAME[p] ?? p).join(', ') : undefined);
 const nameWithGrade = (name: string, grade: string) => (

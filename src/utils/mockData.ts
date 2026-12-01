@@ -7,10 +7,10 @@ import type { Staff, Student, GuardianContact } from '../types';
 
 export const MOCK_LEAD_USER: Staff = {
     id: 's1',
-    name: 'Veronica Thomas',
+    name: 'Jane Doe',
     role: 'Lead',
     organization: 'EDP',
-    email: 'thomasv@cajonvalley.net',
+    email: 'doej@cajonvalley.net',
     canCheckIn: true,
     canAdminTasks: true,
     canCheckOut: true,
@@ -21,10 +21,10 @@ export const MOCK_LEAD_USER: Staff = {
 
 export const MOCK_COACH_USER: Staff = {
     id: 's2',
-    name: 'Coach Mike',
+    name: 'Coach John Doe',
     role: 'Coach',
     organization: '549 Sports',
-    email: 'mike@549sports.com',
+    email: 'john@549sports.com',
     canCheckIn: true,
     canAdminTasks: false,
     canCheckOut: false,

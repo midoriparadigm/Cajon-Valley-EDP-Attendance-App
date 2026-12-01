@@ -142,7 +142,7 @@ export interface OpenItem {
     overdue: boolean;
     /** "No check-out recorded" */
     title: string;
-    /** "Sunset · checked in 2:47 PM by Coach Mike" */
+    /** "Sunset · checked in 2:47 PM by Coach John Doe" */
     detail: string;
 }
 

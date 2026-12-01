@@ -111,7 +111,7 @@ export class PasskeyService {
         try {
             const assertion = await navigator.credentials.get({ publicKey: getOptions });
             // In production, validate this assertion on your backend
-            return "thomasv@cajonvalley.net";
+            return "doej@cajonvalley.net";
         } catch (err) {
             console.error("Passkey authentication failed:", err);
             return null;
