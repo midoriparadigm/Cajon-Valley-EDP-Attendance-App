@@ -45,14 +45,14 @@ export interface SummaryEntry {
 }
 
 export interface SummaryViewer {
-    /** Display name, e.g. "Veronica Thomas". */
+    /** Display name, e.g. "Jane Doe". */
     name: string;
     /** A Lead (or admin) with Lead mode on: sees everything. */
     isLead: boolean;
     canViewAllReports: boolean;
 }
 
-/** "Veronica Thomas (EDP)" and "Veronica Thomas" are the same person. */
+/** "Jane Doe (EDP)" and "Jane Doe" are the same person. */
 const baseName = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase();
 
 export const canSeeReport = (viewer: SummaryViewer, filedBy: (string | undefined)[]): boolean =>

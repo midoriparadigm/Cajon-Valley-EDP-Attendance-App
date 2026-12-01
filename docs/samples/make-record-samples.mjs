@@ -35,8 +35,8 @@ const SESSIONS = {
 };
 
 const STAFF = {
-    vt: 'Veronica Thomas',
-    cm: 'Coach Mike',
+    vt: 'Jane Doe',
+    cm: 'Coach John Doe',
     do: 'Daniel Ortiz',
 };
 const ROLE = { [STAFF.vt]: 'EDP Lead', [STAFF.do]: 'EDP Assistant', [STAFF.cm]: 'Coach (549 Sports)' };
@@ -257,7 +257,7 @@ const REPORTS = [
   <h4>Details of the Incident</h4>
   <p>During the line-up for snack, Liam pushed another student out of line twice after being asked to wait his turn.</p>
   <h4>Actions Taken by Staff</h4>
-  <p>Coach Mike moved Liam to the end of the line and talked with him about keeping hands to himself. Liam apologized to the other student and joined the next activity without further issues.</p>
+  <p>Coach John Doe moved Liam to the end of the line and talked with him about keeping hands to himself. Liam apologized to the other student and joined the next activity without further issues.</p>
   <p><strong>Parent letter:</strong> Sent at 5:55 PM. See Letter ${ctx.letterN.gc}.</p>`,
     },
     {
@@ -285,7 +285,7 @@ const REPORTS = [
             ['Status', 'Complete. All three checks were recorded before pickup.'],
         ])}
   <h4>Witness Statement</h4>
-  <blockquote><p>Mateo and another student bumped heads while running for the same ball on the field. Mateo sat down right away and said his forehead hurt. No loss of consciousness.</p><p>Reported by Coach Mike at 4:18 PM.</p></blockquote>
+  <blockquote><p>Mateo and another student bumped heads while running for the same ball on the field. Mateo sat down right away and said his forehead hurt. No loss of consciousness.</p><p>Reported by Coach John Doe at 4:18 PM.</p></blockquote>
   <table class="checks keep">
     ${caption(ctx, 'Head injury checks for Mateo Rodriguez')}
     <colgroup><col class="c-check"><col class="c-time"><col class="c-staff"><col></colgroup>
@@ -308,7 +308,7 @@ const LETTERS = [
         body: [
             'Dear Jennifer Smith,',
             'This is to let you know that Liam received a Green Card behavior ticket at EDP today, October 27, at 3:40 PM. Staff noted two behaviors: hands-on, and not following staff directions during the snack line-up.',
-            'Coach Mike talked with Liam about keeping his hands to himself, and Liam apologized to the other student. The rest of his afternoon went well.',
+            'Coach John Doe talked with Liam about keeping his hands to himself, and Liam apologized to the other student. The rest of his afternoon went well.',
             'Please take a moment to talk with Liam about it at home. Thank you for your partnership.',
             'EDP Team, Cajon Valley Union School District',
         ],
