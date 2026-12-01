@@ -73,6 +73,12 @@ Known gaps, not yet fixed (they need further migrations):
 - **A group:** tap **Select group**, tap each student (or **Select all shown**
   after filtering by grade), then **Check in N** and confirm in the pop-out,
   which lists everyone selected. Everyone gets the same timestamp.
+- **Who's here, at a glance:** the **Checked-In** tab opens with green
+  **Present** and red **Absent** counts (and gray **Checked out** once anyone
+  has left), then the names of everyone not checked in yet, in red. Tap a name
+  to open that student's page and the family's numbers. The counts follow the
+  grade filter and search; with 25 or more still out, the red list starts
+  folded. A pickup in progress still counts as present.
 - **Undo:** a check-in is final for staff. A Lead sees an **Undo** button on a
   checked-in student's card and confirms before it is reverted. The arrival text
   can't be recalled, so the primary contact gets a short correction text; both

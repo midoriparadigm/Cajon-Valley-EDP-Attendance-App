@@ -14,6 +14,7 @@ import { persistCheckIn, persistUndoCheckIn, persistCheckOut, persistBatchCheckO
 import { loadReleaseForms, clearReleaseForms, getReleaseForms } from './services/releaseForms';
 import { releaseOn, formatReleaseTime, reasonLabel } from './utils/releaseForms';
 import Toast, { type ToastAction } from './components/Toast';
+import AttendanceGlance from './components/AttendanceGlance';
 import { pickupLetterNotice } from './utils/recordSummary';
 import StaffLogin from './components/StaffLogin';
 import StudentDetailModal from './components/StudentDetailModal';
@@ -312,15 +313,11 @@ const App = () => {
         });
     };
 
-    const filteredStudents = useMemo(() => {
+    /** The roster in view (assigned grades, grade filter, search), before the status tab. */
+    const scopedStudents = useMemo(() => {
         let result = students;
         if (user && user.role !== 'Lead' && user.assignedGrades && user.assignedGrades.length > 0) {
             result = result.filter(s => user.assignedGrades?.includes(s.grade));
-        }
-        if (rosterStatusFilter === 'checked_in') {
-            result = result.filter(s => (program === 'sunrise' ? s.sunriseStatus : s.sunsetStatus) === 'present');
-        } else if (rosterStatusFilter === 'checked_out') {
-            result = result.filter(s => (program === 'sunrise' ? s.sunriseStatus : s.sunsetStatus) === 'checked_out');
         }
         if (selectedGrade && selectedGrade !== 'All') {
             result = result.filter(s => s.grade === selectedGrade);
@@ -338,7 +335,22 @@ const App = () => {
             if (nameCompare !== 0) return nameCompare;
             return a.lastName.localeCompare(b.lastName);
         });
-    }, [students, selectedGrade, searchQuery, program, user, rosterStatusFilter]);
+    }, [students, selectedGrade, searchQuery, user]);
+
+    // A new tab starts at the top, so the Checked-In tab's at-a-glance counts are in view.
+    const mainRef = useRef<HTMLElement>(null);
+    useEffect(() => { mainRef.current?.scrollTo({ top: 0 }); }, [rosterStatusFilter]);
+
+    const filteredStudents = useMemo(() => {
+        if (rosterStatusFilter === 'checked_in') {
+            // A pickup in progress ("waiting") is still on site, so it stays on the Checked-In tab.
+            return scopedStudents.filter(s => statusFor(s, program) === 'present' || statusFor(s, program) === 'pending_parent');
+        }
+        if (rosterStatusFilter === 'checked_out') {
+            return scopedStudents.filter(s => statusFor(s, program) === 'checked_out');
+        }
+        return scopedStudents;
+    }, [scopedStudents, program, rosterStatusFilter]);
 
     const currentStaffName = () => (user ? `${user.name} (${user.organization})` : 'Staff');
 
@@ -908,7 +920,7 @@ const App = () => {
                 </header>
             </div>
 
-            <main style={{ paddingTop: '80px', flex: 1, overflowY: 'auto', paddingBottom: '100px', height: '100%' }}>
+            <main ref={mainRef} style={{ paddingTop: '80px', flex: 1, overflowY: 'auto', paddingBottom: '100px', height: '100%' }}>
                 {!showLeaderDashboard && (
                     <div style={{ padding: '16px', backgroundColor: 'var(--bg-header)', borderBottom: '1px solid var(--border-subtle)', marginBottom: '16px', position: 'sticky', top: 0, zIndex: 900 }}>
                         <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
@@ -940,12 +952,21 @@ const App = () => {
                 )}
 
                 <div style={{ paddingTop: '16px' }}>
+                    {rosterStatusFilter === 'checked_in' && !showLeaderDashboard && scopedStudents.length > 0 && (
+                        <AttendanceGlance students={scopedStudents} program={program} onOpen={s => setActiveStudentId(s.id)} />
+                    )}
                     {filteredStudents.length === 0 ? (
+                        rosterStatusFilter === 'checked_in' && scopedStudents.length > 0 ? (
+                            <div style={{ padding: '32px', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '15px', fontWeight: 600 }}>
+                                No one is checked in yet.
+                            </div>
+                        ) : (
                         <div style={{ padding: '48px', textAlign: 'center', color: 'var(--text-secondary)' }}>
                             <span className="material-icons-round" style={{ fontSize: '64px', marginBottom: '16px' }}>school</span>
                             <div style={{ fontSize: '18px', fontWeight: '600', marginBottom: '8px' }}>No Students Found</div>
                             <div style={{ fontSize: '14px' }}>Try adjusting your search or filters</div>
                         </div>
+                        )
                     ) : (
                         filteredStudents.map(student => {
                             const status = statusFor(student, program);
